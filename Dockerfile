@@ -22,7 +22,7 @@ RUN CGO_ENABLED=0 GOOS=linux GOARCH=${TARGETARCH} go build -ldflags="-s -w" -o /
 # ---- Runtime ----
 # Pinned minor version, so a rebuild never jumps to a new Alpine release
 # unnoticed (Dependabot bumps it).
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add --no-cache ca-certificates \
  && mkdir /data && chown 10001:10001 /data
 WORKDIR /app
